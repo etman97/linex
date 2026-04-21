@@ -1,0 +1,223 @@
+@use 'variables' as *;
+
+$breakpoint-small: 479px;
+
+:host {
+  display: block;
+}
+
+.projects {
+  background: $color-white;
+  padding: 80px 0;
+
+  &__inner {
+    width: 100%;
+    padding-left: $padding-horizontal;
+    padding-right: $padding-horizontal;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $gap-md;
+    margin-bottom: $gap-md;
+  }
+
+  &__eyebrow {
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: $color-primary;
+    margin-bottom: 8px;
+  }
+
+  &__headline {
+    font-size: 56px;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    color: $color-primary;
+    margin: 0;
+    font-weight: 400;
+
+    strong { font-weight: 600; }
+    em     { font-style: italic; font-weight: 300; }
+  }
+
+  &__view-all {
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: $color-primary;
+    text-decoration: none;
+    border-bottom: 2px solid $color-primary;
+    padding-bottom: 8px;
+    white-space: nowrap;
+    margin-bottom: 8px;
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 0.6; }
+  }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: $gap-md;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  background: #f5f5f5;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  &:hover img { transform: scale(1.03); }
+  &:hover .project-overlay { opacity: 1; }
+  &:hover .project-content { opacity: 1; transform: translateY(0); }
+}
+
+.project-card-large { height: 600px; }
+.project-card-small { height: 600px; }
+.project-card-full  { grid-column: 1 / -1; height: 486px; }
+
+.project-card-1 img { object-position: center center; }
+.project-card-2 img { object-position: center center; }
+.project-card-3 img { object-position: center center; }
+.project-card-4 img { object-position: center center; }
+.project-card-5 img { object-position: center center; }
+.project-card-6 img { object-position: center top; }
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02) 0%,
+    rgba(0, 0, 0, 0.12) 45%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+.project-content {
+  position: absolute;
+  left: 42px;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.project-line {
+  width: 2px;
+  height: 78px;
+  background: rgba(255, 255, 255, 0.85);
+  flex: 0 0 2px;
+}
+
+.project-text { min-width: 0; }
+
+.project-title {
+  margin: 0 0 8px;
+  color: $color-white;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.project-meta {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+@media (max-width: 1199px) {
+  .project-card-large,
+  .project-card-small { height: 460px; }
+  .project-card-full  { height: 380px; }
+
+  .projects__headline { font-size: 46px; }
+  .project-title      { font-size: 24px; }
+  .project-meta       { font-size: 16px; }
+
+  .project-content {
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    gap: 16px;
+  }
+
+  .project-line { height: 60px; }
+}
+
+@media (max-width: 991px) {
+  .projects__inner {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  .projects__header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .projects__view-all { margin-top: 0; }
+  .projects__headline { font-size: 34px; }
+  .projects__eyebrow  { font-size: $font-size-xs; }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: $gap-sm;
+  }
+
+  .project-card-large,
+  .project-card-small,
+  .project-card-full {
+    grid-column: auto;
+    height: 280px;
+  }
+
+  .project-overlay { opacity: 1; }
+  .project-content {
+    opacity: 1;
+    transform: translateY(0);
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    gap: 12px;
+  }
+
+  .project-line  { height: 48px; }
+  .project-title { font-size: 20px; }
+  .project-meta  { font-size: 14px; line-height: 1.35; }
+}
+
+@media (max-width: $breakpoint-small) {
+  .projects__inner {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}

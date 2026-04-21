@@ -1,0 +1,113 @@
+@use 'variables' as *;
+
+$breakpoint-tablet: 991px;
+$breakpoint-small: 479px;
+
+:host {
+  display: block;
+}
+
+.statement-section {
+  background: $color-white;
+  padding: 28px 0 120px;
+}
+
+.statement-wrap {
+  width: 100%;
+  padding-left: $padding-horizontal;
+  padding-right: $padding-horizontal;
+}
+
+.statement-divider {
+  width: 72px;
+  margin: 0 0 22px;
+  height: 1px;
+  background: $color-muted;
+}
+
+.statement-block {
+  margin: 0 0 20px;
+  font-size: 56px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.statement-block span {
+  display: block;
+}
+
+.statement-block em {
+  font-style: italic;
+  color: $color-muted;
+  font-weight: 400;
+}
+
+.discover-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  font-size: $font-size-sm;
+  line-height: $line-height-action;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-base;
+  border: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.discover-link svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.discover-link:hover {
+  background: $color-primary;
+  color: $color-white;
+  border-color: $color-primary;
+}
+
+.discover-link:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .statement-wrap {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .statement-block {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 767px) {
+  .statement-section {
+    padding: 24px 0 88px;
+  }
+
+  .statement-block {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: $breakpoint-small) {
+  .statement-wrap {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .statement-block {
+    font-size: 28px;
+  }
+}
