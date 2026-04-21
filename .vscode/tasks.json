@@ -3,6 +3,25 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "ng serve",
+      "type": "shell",
+      "command": "ng serve --open",
+      "options": {
+        "cwd": "${workspaceFolder}/my-app"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": { "regexp": "(.*?)" },
+          "endsPattern": { "regexp": "Application bundle generation complete" }
+        }
+      },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
       "type": "npm",
       "script": "start",
       "isBackground": true,

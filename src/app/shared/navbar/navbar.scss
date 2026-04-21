@@ -1,0 +1,169 @@
+@use 'variables' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-navbar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 $padding-horizontal;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid $color-border-nav;
+
+  // ── Logo ──────────────────────────────────────────────────
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: $height-action;
+    overflow: hidden;
+    text-decoration: none;
+    flex-shrink: 0;
+    gap: 3.2px;
+  }
+
+  &__logo-icon {
+    width: 26.474px;
+    height: 19.53px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__logo-text {
+    position: relative;
+    width: 48.951px;
+    height: 16.35px;
+    flex-shrink: 0;
+  }
+
+  &__logo-wordmark-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 48.951px;
+    height: 9.969px;
+    object-fit: contain;
+  }
+
+  &__logo-wordmark-bottom {
+    position: absolute;
+    top: 12.15px;
+    left: 0;
+    width: 48.838px;
+    height: 4.197px;
+    object-fit: contain;
+  }
+
+  // ── Right side ────────────────────────────────────────────
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $gap-sm;
+  }
+
+  // ── Nav links ─────────────────────────────────────────────
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: $gap-sm;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    height: $height-action;
+    padding: 12px $gap-xs;
+    font-family: $font-primary;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-sm;
+    line-height: $line-height-action;
+    letter-spacing: $letter-spacing-base;
+    color: $color-primary;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: $transition-opacity;
+
+    &:hover   { opacity: 0.6; }
+    &--active { opacity: 0.6; }
+  }
+
+  // ── Divider "|"
+  &__divider {
+    display: inline-flex;
+    align-items: center;
+    height: $height-action;
+    padding: 12px $gap-xs;
+    font-family: $font-primary;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-xs;
+    line-height: $line-height-action;
+    letter-spacing: $letter-spacing-base;
+    color: $color-primary;
+    user-select: none;
+  }
+
+  // ── Actions (EN/AR + moon) ────────────────────────────────
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $gap-sm;
+  }
+
+  &__lang-group {
+    display: inline-flex;
+    align-items: center;
+    height: $height-action;
+    padding: 12px $gap-xs;
+  }
+
+  &__lang {
+    font-family: $font-primary;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-xs;
+    line-height: $line-height-action;
+    letter-spacing: $letter-spacing-base;
+    color: $color-primary;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  &__lang--active {
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+  }
+
+  &__lang-sep {
+    font-family: $font-primary;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-xs;
+    line-height: $line-height-action;
+    letter-spacing: $letter-spacing-base;
+    color: $color-primary;
+    user-select: none;
+  }
+
+  // Moon icon
+  &__theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+}
+

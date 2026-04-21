@@ -1,0 +1,32 @@
+<nav class="navbar">
+  <a class="navbar__logo" routerLink="/">
+    <img src="assets/images/logo-vector.svg" alt="X" class="navbar__logo-icon" />
+    <span class="navbar__logo-text">
+      <img src="assets/images/logo-group-1.svg" alt="X-Line" class="navbar__logo-wordmark-top" />
+      <img src="assets/images/logo-group-2.svg" alt="" class="navbar__logo-wordmark-bottom" />
+    </span>
+  </a>
+
+  <div class="navbar__right">
+    <div class="navbar__links">
+      <a class="navbar__link" routerLink="/projects" routerLinkActive="navbar__link--active">Projects</a>
+      <a class="navbar__link" routerLink="/services" routerLinkActive="navbar__link--active">Services</a>
+      <a class="navbar__link" routerLink="/about" routerLinkActive="navbar__link--active">About</a>
+      <a class="navbar__link" routerLink="/contact" routerLinkActive="navbar__link--active">Contact</a>
+    </div>
+
+    <span class="navbar__divider">|</span>
+
+    <div class="navbar__actions">
+      <div class="navbar__lang-group">
+        <button class="navbar__lang" type="button" (click)="setLanguage('en')" [class.navbar__lang--active]="currentLang === 'en'">EN</button>
+        <span class="navbar__lang-sep"> / </span>
+        <button class="navbar__lang" type="button" (click)="setLanguage('ar')" [class.navbar__lang--active]="currentLang === 'ar'">AR</button>
+      </div>
+
+      <button class="navbar__theme-btn" type="button" aria-label="Toggle theme">
+        <img src="assets/images/moon-icon.svg" alt="" width="24" height="24" />
+      </button>
+    </div>
+  </div>
+</nav>
