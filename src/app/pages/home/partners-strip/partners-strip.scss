@@ -1,5 +1,9 @@
 @use 'variables' as *;
 
+$breakpoint-tablet: 1024px;
+$breakpoint-mobile: 767px;
+$breakpoint-small: 390px;
+
 :host {
   display: block;
 }
@@ -53,18 +57,60 @@
   .partners-strip__track { animation: none; }
 }
 
-@media (max-width: 767px) {
+@media (min-width: ($breakpoint-mobile + 1px)) and (max-width: $breakpoint-tablet) {
+  .partners-strip {
+    height: 88px;
+
+    &__track {
+      animation-duration: 38s;
+    }
+
+    &__item {
+      width: 128px;
+      height: 88px;
+      flex-basis: 128px;
+
+      img {
+        max-width: 78px;
+        max-height: 78px;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
   .partners-strip {
     height: 64px;
 
+    &__track {
+      animation-duration: 34s;
+    }
+
     &__item {
-      width: 88px;
+      width: 92px;
       height: 64px;
-      flex-basis: 88px;
+      flex-basis: 92px;
 
       img {
         max-width: 60px;
         max-height: 60px;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-small) {
+  .partners-strip {
+    height: 56px;
+
+    &__item {
+      width: 80px;
+      height: 56px;
+      flex-basis: 80px;
+
+      img {
+        max-width: 52px;
+        max-height: 52px;
       }
     }
   }

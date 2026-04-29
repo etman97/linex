@@ -47,7 +47,7 @@ export class WhyPartnerComponent implements AfterViewInit, OnDestroy {
 
   private scheduleUpdate(): void {
     if (this.rafId !== null) {
-      cancelAnimationFrame(this.rafId);
+      return;
     }
 
     this.rafId = requestAnimationFrame(() => {
@@ -70,7 +70,7 @@ export class WhyPartnerComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    if (window.innerWidth <= 991) {
+    if (window.innerWidth <= 767) {
       this.resetMobileScene();
       return;
     }
@@ -123,6 +123,7 @@ export class WhyPartnerComponent implements AfterViewInit, OnDestroy {
     mediaWrap.style.left = '0';
     mediaWrap.style.top = '0';
     mediaWrap.style.transform = 'translate3d(0, 0, 0)';
+    mediaWrap.style.clipPath = '';
 
     rightPanel.style.opacity = isActive ? '1' : '0';
     track.style.transform = `translate3d(0, -${contentOffset}px, 0)`;
@@ -144,10 +145,11 @@ export class WhyPartnerComponent implements AfterViewInit, OnDestroy {
 
     section.style.height = '';
     mediaWrap.style.width = '100%';
-    mediaWrap.style.height = '50vh';
+    mediaWrap.style.height = '100svh';
     mediaWrap.style.left = '0';
     mediaWrap.style.top = '0';
     mediaWrap.style.transform = 'translate3d(0, 0, 0)';
+    mediaWrap.style.clipPath = '';
 
     rightPanel.style.opacity = '1';
     rightPanel.classList.add('is-active');

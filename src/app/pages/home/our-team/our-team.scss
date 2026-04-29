@@ -10,7 +10,7 @@
 }
 
 .our-team__container {
-	width: min(1608px, calc(100% - (2 * #{$padding-horizontal})));
+	width: 100%;
 	margin: 0 auto;
 }
 
@@ -121,7 +121,7 @@
 
 .our-team__quote {
 	margin: 32px 0 0;
-	padding-left: 32px;
+	padding-inline-start: 32px;
 	font-size: 32px;
 	line-height: 1.2;
 	font-weight: 400;
@@ -217,9 +217,8 @@
 	}
 
 	.our-team__container {
-		width: min(808px, calc(100% - 96px));
+		width: 100%;
 		margin: 0 auto;
-		padding: 0;
 		box-sizing: border-box;
 	}
 
@@ -293,7 +292,7 @@
 
 	.our-team__quote {
 		margin-top: 18px;
-		padding-left: 16px;
+		padding-inline-start: 16px;
 		width: 100%;
 		max-width: 376px;
 		font-size: 16px;
@@ -360,7 +359,7 @@
 	}
 
 	.our-team__container {
-		width: calc(100% - 72px);
+		width: 100%;
 		margin: 0 auto;
 	}
 
@@ -435,7 +434,7 @@
 
 	.our-team__quote {
 		margin-top: 16px;
-		padding-left: 8px;
+		padding-inline-start: 8px;
 		font-size: 14px;
 		line-height: 1.2;
 		letter-spacing: 0.5px;
@@ -497,7 +496,7 @@
 
 @media (max-width: 430px) {
 	.our-team__container {
-		width: calc(100% - 72px);
+		width: 100%;
 	}
 
 	.our-team__spotlight {
@@ -530,7 +529,7 @@
 
 @media (max-width: 390px) {
 	.our-team__container {
-		width: calc(100% - 40px);
+		width: 100%;
 	}
 
 	.our-team__spotlight {

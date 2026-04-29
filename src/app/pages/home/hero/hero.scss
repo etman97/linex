@@ -63,7 +63,6 @@ $hero-background: #07111d;
   z-index: 2;
   height: 100%;
   width: 100%;
-  padding: 0 108px;
   display: flex;
   align-items: center;
   color: $color-white;
@@ -227,7 +226,6 @@ $hero-background: #07111d;
 
   .hero-inner {
     height: 100%;
-    padding: 0 60px;
     display: flex;
     align-items: center;
   }
@@ -314,7 +312,6 @@ $hero-background: #07111d;
 
   .hero-inner {
     height: 100%;
-    padding: 0 25px;
     display: flex;
     align-items: center;
   }
@@ -365,11 +362,6 @@ $hero-background: #07111d;
 
 /* iPhone X / small mobile */
 @media (max-width: 390px) {
-  .hero-inner {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
   .hero-line {
     font-size: 46px;
   }
@@ -393,11 +385,6 @@ $hero-background: #07111d;
 
 /* Very small phones */
 @media (max-width: 340px) {
-  .hero-inner {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
   .hero-line {
     font-size: 40px;
   }

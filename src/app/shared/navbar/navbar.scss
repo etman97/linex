@@ -5,7 +5,6 @@
   inset: 0 0 auto 0;
   z-index: $z-navbar;
   height: 64px;
-  padding: 0 105px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -297,8 +296,6 @@
 /* Tablet: same padding behavior like footer */
 @media (max-width: 1199px) and (min-width: 768px) {
   .navbar {
-    padding: 0 108px;
-
     &__desktop {
       display: none;
     }
@@ -313,18 +310,9 @@
   }
 }
 
-/* Small tablet safety: same as footer */
-@media (max-width: 950px) and (min-width: 768px) {
-  .navbar {
-    padding: 0 48px;
-  }
-}
-
 /* Mobile: same padding behavior like footer */
 @media (max-width: 767px) {
   .navbar {
-    padding: 0 36px;
-
     &__desktop {
       display: none;
     }
@@ -358,8 +346,6 @@
 /* iPhone X / small mobile safety: same as footer */
 @media (max-width: 390px) {
   .navbar {
-    padding: 0 20px;
-
     &__mobile-actions {
       gap: 18px;
     }

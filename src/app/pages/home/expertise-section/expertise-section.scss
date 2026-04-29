@@ -178,70 +178,154 @@
 
   // ── Responsive ─────────────────────────────────────────────────────────────
 
-  @media (max-width: 1200px) {
-    &__title       { font-size: 48px; }
-    &__subtitle    { font-size: 28px; }
-    &__description { font-size: 21px; }
+  @media (min-width: 768px) and (max-width: 1200px) {
+    &__media {
+      width: 48.828%;
+      flex-basis: 48.828%;
+    }
+
+    &__content {
+      width: 51.172%;
+      flex-basis: 51.172%;
+      justify-content: flex-start;
+      gap: 24px;
+      padding: 0 clamp(24px, 7.2vw, 74px) 0 24px;
+    }
+
+    &__main {
+      max-width: min(311px, calc(100% - 64px));
+      gap: 40px;
+    }
+
+    &__title {
+      font-size: clamp(32px, 3.2vw, 40px);
+      white-space: nowrap;
+    }
+
+    &__text-block {
+      gap: 24px;
+      padding: 8px 0 8px 16px;
+    }
+
+    &__subtitle { font-size: 24px; }
+    &__description { font-size: 16px; }
+
+    &__steps {
+      height: 298px;
+      gap: 16px;
+    }
+
+    &__step {
+      font-size: 24px;
+    }
   }
 
-  @media (max-width: 991px) {
+  @media (min-width: 768px) and (max-width: 991px) {
+    min-height: auto;
+  }
+
+  @media (max-width: 767px) {
     min-height: auto;
 
     &__media {
       width: 100%;
       flex-basis: auto;
-      min-height: 420px;
+      height: 480px;
+      min-height: 0;
     }
 
     &__content {
       width: 100%;
       height: auto;
-      justify-content: space-between;
+      min-height: 476px;
+      position: relative;
+      justify-content: flex-start;
       align-items: flex-start;
-      padding: 48px 24px;
-      gap: 24px;
+      gap: 0;
+      padding: 89px 36px 88px;
     }
 
     &__main {
-      max-width: 100%;
-      gap: 40px;
+      max-width: calc(100% - 96px);
+      gap: 32px;
     }
 
-    &__text-block { padding-inline-start: 0; }
+    &__title {
+      font-size: 32px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    &__text-block {
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    &__subtitle { font-size: 24px; }
+
+    &__description {
+      font-size: 16px;
+      line-height: 1.6;
+    }
 
     &__steps {
-      width: 100%;
-      height: auto;
-      flex-direction: row;
+      position: absolute;
+      top: 89px;
+      right: 36px;
+      width: 32px;
+      height: 298px;
+      flex-direction: column;
       gap: 16px;
     }
 
     &__step {
-      width: auto;
-      min-height: 48px;
-      border-right: 0;
-      border-bottom: 2px solid #b3b3b3;
-      align-items: center;
-      padding-bottom: 8px;
+      width: 32px;
+      min-height: 0;
+      border-right: 2px solid #b3b3b3;
+      border-bottom: 0;
+      align-items: flex-end;
+      padding-bottom: 0;
+      font-size: 16px;
 
       &--active {
-        border-bottom-color: $color-primary;
+        border-right-color: $color-primary;
         color: $color-primary;
       }
     }
   }
 
-  @media (max-width: 640px) {
-    &__media       { min-height: 320px; }
-    &__title       { font-size: 36px; }
-    &__subtitle    { font-size: 24px; }
-    &__description { font-size: 18px; }
-    &__button      { width: 100%; }
+  @media (max-width: 420px) {
+    &__media {
+      height: 109vw;
+      min-height: 360px;
+      max-height: 480px;
+    }
+
+    &__content {
+      padding-inline: 24px;
+    }
+
+    &__main {
+      max-width: calc(100% - 76px);
+    }
+
+    &__title { font-size: 28px; }
+
+    &__steps {
+      right: 24px;
+    }
   }
 }
 
-// Mobile: unstick the stage
-@media (max-width: 991px) {
+// Tablet and mobile: unstick the stage because scroll-driven slide changes are desktop-only.
+@media (min-width: 768px) and (max-width: 991px) {
+  .expertise-stage {
+    position: relative;
+    height: 100vh;
+  }
+}
+
+@media (max-width: 767px) {
   .expertise-stage {
     position: relative;
     height: auto;

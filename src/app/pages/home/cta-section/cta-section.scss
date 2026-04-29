@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 99px 24px 100px;
+  padding-block: 99px 100px;
   box-sizing: border-box;
 
   &__content {
@@ -112,7 +112,7 @@
 @media (min-width: 768px) and (max-width: 1024px) {
   .cta-section {
     min-height: 414px;
-    padding: 80px 24px 79px;
+    padding-block: 80px 79px;
 
     &__content {
       max-width: 392px;
@@ -151,7 +151,7 @@
 @media (max-width: 767px) {
   .cta-section {
     min-height: 260px;
-    padding: 32px 20px;
+    padding-block: 32px;
   }
 
   .cta-section__content {
@@ -201,7 +201,7 @@
 /* Small mobile */
 @media (max-width: 390px) {
   .cta-section {
-    padding: 28px 16px;
+    padding-block: 28px;
   }
 
   .cta-section__title-light,

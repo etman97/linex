@@ -2,7 +2,6 @@
   width: 100%;
   background: #ffffff;
   border-top: 1px solid #e5e7eb;
-  padding: 0 105px;
   font-family: "Poppins", sans-serif;
   color: #000000;
 
@@ -212,8 +211,6 @@
 
   // Tablet: Figma node 1:5012
   @media (max-width: 1199px) and (min-width: 768px) {
-    padding: 0 108px;
-
     &__top {
       gap: 24px;
       padding: 32px 0 24px;
@@ -238,8 +235,6 @@
 
   // Small tablet safety
   @media (max-width: 950px) and (min-width: 768px) {
-    padding: 0 48px;
-
     &__brand {
       width: 360px;
     }
@@ -256,8 +251,6 @@
 
   // Mobile: Figma node 1:3504
   @media (max-width: 767px) {
-    padding: 0 36px;
-
     &__top {
       flex-direction: column;
       gap: 24px;
@@ -327,8 +320,6 @@
 
  @media (max-width: 390px) {
   .x-footer {
-    padding: 0 20px;
-
     &__top {
       gap: 22px;
       padding: 36px 0 22px;
