@@ -6,15 +6,17 @@
 }
 
 .contact-cta {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
   min-height: 471px;
   border: 1px solid $color-border-top;
   background: #f9fafb;
   color: $color-primary;
   font-family: $font-primary;
   text-align: center;
+}
+
+.contact-cta__inner {
+  display: flex;
+  justify-content: center;
 }
 
 .contact-cta__content {
@@ -119,7 +121,6 @@
   .contact-cta__content {
     width: min(100%, 440px);
     padding-top: 40px;
-    padding-inline: 36px;
   }
 
   .contact-cta__title {
@@ -143,10 +144,6 @@
 }
 
 @media (max-width: $bp-mobile-small) {
-  .contact-cta__content {
-    padding-inline: 20px;
-  }
-
   .contact-cta__title {
     font-size: 22px;
   }

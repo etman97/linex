@@ -14,11 +14,12 @@
 }
 
 .contact-page__main {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 24px;
-  margin-block: 32px 48px;
+  padding-block: 80px 48px;
 }
 
 @media (max-width: ($bp-lg - 1px)) and (min-width: ($bp-md + 1px)) {
@@ -26,7 +27,7 @@
     grid-template-columns: minmax(0, 393px) minmax(0, 392px);
     gap: 23px;
     justify-content: center;
-    margin-block: 40px 80px;
+    padding-block: 72px 80px;
   }
 }
 
@@ -40,7 +41,7 @@
   .contact-page__main {
     grid-template-columns: 1fr;
     gap: 24px;
-    margin-block: 78px 40px;
+    padding-block: 24px 40px;
   }
 
   app-contact-form {
@@ -54,6 +55,6 @@
 
 @media (max-width: $bp-mobile-small) {
   .contact-page__main {
-    margin-block-start: 72px;
+    padding-block-start: 24px;
   }
 }
