@@ -62,7 +62,8 @@
     height: 100%;
     border: 1px solid #e2e8f0;
     background: #ffffff;
-    padding: 0 64px 0 16px;
+    padding-block: 0;
+    padding-inline: 16px 64px;
     font-family: inherit;
     font-size: 16px;
     font-weight: 400;
