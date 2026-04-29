@@ -1,13 +1,6 @@
 @use 'variables' as *;
 
 $hero-background: #07111d;
-$hero-height-desktop: 780px;
-$hero-height-tablet: 720px;
-$hero-height-mobile: 680px;
-$font-weight-light: 300;
-$font-weight-bold: 700;
-$breakpoint-tablet: 991px;
-$breakpoint-small: 479px;
 
 :host {
   display: block;
@@ -15,7 +8,8 @@ $breakpoint-small: 479px;
 
 .hero {
   position: relative;
-  min-height: $hero-height-desktop;
+  height: 100vh;
+  min-height: 780px;
   background: $hero-background;
   overflow: hidden;
 }
@@ -34,26 +28,26 @@ $breakpoint-small: 479px;
 }
 
 .hero-layer-1 {
-  background-image: url("https://www.figma.com/api/mcp/asset/492a08e3-0a22-436d-a8f7-43a907ab3c94");
+  background-image: url('https://www.figma.com/api/mcp/asset/492a08e3-0a22-436d-a8f7-43a907ab3c94');
   background-position: center center;
   transform: scale(1.02);
 }
 
 .hero-layer-2 {
-  background-image: url("https://www.figma.com/api/mcp/asset/6f3981bc-d632-4bdb-aaac-5b0cc2261ca4");
+  background-image: url('https://www.figma.com/api/mcp/asset/6f3981bc-d632-4bdb-aaac-5b0cc2261ca4');
   background-position: center top;
   mix-blend-mode: screen;
   opacity: 0.72;
 }
 
 .hero-layer-3 {
-  background-image: url("https://www.figma.com/api/mcp/asset/b557c65b-5f75-4c8a-8551-c005428397c7");
+  background-image: url('https://www.figma.com/api/mcp/asset/b557c65b-5f75-4c8a-8551-c005428397c7');
   background-position: center center;
   opacity: 0.52;
 }
 
 .hero-layer-4 {
-  background-image: url("https://www.figma.com/api/mcp/asset/0770d49d-9554-47a6-beb6-2cf4235279fa");
+  background-image: url('https://www.figma.com/api/mcp/asset/0770d49d-9554-47a6-beb6-2cf4235279fa');
   background-position: right center;
   opacity: 0.88;
 }
@@ -67,74 +61,83 @@ $breakpoint-small: 479px;
 .hero-inner {
   position: relative;
   z-index: 2;
+  height: 100%;
   width: 100%;
-  padding-left: $padding-horizontal;
-  padding-right: $padding-horizontal;
-  padding-top: 160px;
-  padding-bottom: 120px;
+  padding: 0 108px;
+  display: flex;
+  align-items: center;
   color: $color-white;
 }
 
+.hero-content {
+  width: min(680px, 100%);
+}
+
 .hero-eyebrow {
-  margin: 0 0 4px;
-  font-size: $font-size-sm;
+  margin: 0 0 14px;
+  font-size: 14px;
   line-height: 1.2;
-  font-weight: $font-weight-medium;
-  letter-spacing: $letter-spacing-base;
+  font-weight: 500;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
 }
 
 .hero-title {
-  margin-top: 14px;
+  margin: 0;
 }
 
 .hero-line {
-  margin: 0;
+  display: block;
   font-size: 80px;
-  line-height: 1.2;
+  line-height: 1.08;
   letter-spacing: 0.5px;
 }
 
 .hero-line-bold {
-  font-weight: $font-weight-bold;
+  font-weight: 700;
 }
 
 .hero-line-italic {
-  font-weight: $font-weight-light;
+  font-weight: 300;
   font-style: italic;
 }
 
 .hero-description {
   width: min(552px, 100%);
-  margin: 20px 0 40px;
-  font-size: $font-size-base;
-  line-height: $line-height-text;
-  font-weight: $font-weight-medium;
+  margin: 24px 0 40px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 500;
   letter-spacing: 1px;
 }
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: $gap-md;
+  align-items: center;
+  gap: 24px;
 }
 
 .btn {
   min-width: 168px;
+  height: 48px;
   padding: 12px 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: $font-size-sm;
-  line-height: $line-height-action;
-  font-weight: $font-weight-medium;
-  letter-spacing: $letter-spacing-base;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
   border: 1px solid transparent;
   border-radius: 0;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease,
-    color 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .btn:hover {
@@ -190,66 +193,225 @@ $breakpoint-small: 479px;
 }
 
 @keyframes floatY {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  50%       { transform: translateY(12px); opacity: 0.45; }
-}
-
-@media (max-width: $breakpoint-tablet) {
-  .hero-inner {
-    padding-left: 48px;
-    padding-right: 48px;
-    padding-top: 120px;
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
   }
 
-  .hero {
-    min-height: $hero-height-tablet;
-  }
-
-  .hero-line {
-    font-size: 64px;
+  50% {
+    transform: translateY(12px);
+    opacity: 0.45;
   }
 }
 
-@media (max-width: 767px) {
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1024px) {
   .hero {
-    min-height: $hero-height-mobile;
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .hero-layer-1 {
+    background-image: url('https://www.figma.com/api/mcp/asset/2c73f0bc-781d-4261-9706-edaee08f71d5');
+    background-size: cover;
+    background-position: center center;
+    transform: none;
+  }
+
+  .hero-layer-2,
+  .hero-layer-3,
+  .hero-layer-4 {
+    display: none;
   }
 
   .hero-inner {
-    padding-top: 108px;
-    padding-bottom: 110px;
+    height: 100%;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-content {
+    width: 392px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 10px;
+    font-size: 14px;
   }
 
   .hero-line {
-    font-size: 48px;
+    font-size: 58px;
+    line-height: 1.12;
   }
 
   .hero-description {
+    width: 392px;
+    margin: 18px 0 22px;
     font-size: 15px;
-    letter-spacing: 0.4px;
+    line-height: 1.35;
+    letter-spacing: 0.8px;
   }
 
   .hero-actions {
-    gap: $gap-sm - 2px;
+    width: 360px;
+    gap: 18px;
+  }
+
+  .btn {
+    width: 168px;
+    min-width: 168px;
+    height: 46px;
+    padding-inline: 12px;
+  }
+
+  .hero__scroll {
+    bottom: 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .hero {
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .hero-layer-1 {
+    background-image: url('https://www.figma.com/api/mcp/asset/569467cb-affa-481f-b4dc-22a79d169504');
+    background-size: cover;
+    background-position: center center;
+    transform: none;
+  }
+
+  .hero-layer-2 {
+    background-image: url('https://www.figma.com/api/mcp/asset/765362e6-c164-415b-a4d6-32bbdf40c813');
+    background-size: cover;
+    background-position: center center;
+    opacity: 0.72;
+  }
+
+  .hero-layer-3 {
+    background-image: url('https://www.figma.com/api/mcp/asset/1cca7b75-fc32-47ba-b56f-db51ae1922f6');
+    background-size: cover;
+    background-position: center center;
+    opacity: 0.52;
+  }
+
+  .hero-layer-4 {
+    background-image: url('https://www.figma.com/api/mcp/asset/9dd9539d-e90f-4d1e-a1c6-58ae54d194ed');
+    background-size: cover;
+    background-position: center center;
+    opacity: 0.88;
+  }
+
+  .hero-overlay {
+    background-image:
+      linear-gradient(270deg, rgba(0, 0, 0, 0.205) 50%, rgba(0, 0, 0, 0.64) 70%),
+      linear-gradient(270deg, rgba(0, 0, 0, 0.448) 8%, rgba(0, 0, 0, 0.8) 22%);
+  }
+
+  .hero-inner {
+    height: 100%;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .hero-line {
+    font-size: 50px;
+    line-height: 1.08;
+  }
+
+  .hero-description {
+    width: 100%;
+    max-width: 368px;
+    margin: 18px 0 18px;
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: 0.7px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    max-width: 368px;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+
+  .btn {
+    width: 50%;
+    min-width: 0;
+    height: 44px;
+    padding: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .hero__scroll {
+    bottom: 20px;
+  }
+}
+
+/* iPhone X / small mobile */
+@media (max-width: 390px) {
+  .hero-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero-line {
+    font-size: 46px;
+  }
+
+  .hero-description {
+    max-width: 340px;
+    margin-top: 16px;
+    font-size: 12.5px;
+  }
+
+  .hero-actions {
+    max-width: 340px;
+    gap: 10px;
+  }
+
+  .btn {
+    font-size: 11.5px;
+    padding-inline: 8px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 340px) {
+  .hero-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero-line {
+    font-size: 40px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
   }
 
   .btn {
     width: 100%;
-    min-width: 0;
-  }
-}
-
-@media (max-width: $breakpoint-small) {
-  .hero-inner {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-
-  .hero-line {
-    font-size: 38px;
-  }
-
-  .hero-eyebrow {
-    font-size: $font-size-xs;
+    font-size: 13px;
   }
 }
