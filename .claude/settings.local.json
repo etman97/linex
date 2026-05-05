@@ -3,7 +3,11 @@
     "allow": [
       "Bash(git remote *)",
       "Bash(git push *)",
-      "Bash(echo \"EXIT: $?\")"
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(ssh *)",
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "WebFetch(domain:silver-stingray-385554.hostingersite.com)"
     ]
   }
 }
