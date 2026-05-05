@@ -8,7 +8,9 @@
 				</h2>
 			</div>
 
-			<a href="#" class="our-team__view-all our-team__view-all--desktop">View all team</a>
+			@if (showViewAll) {
+				<a href="#" class="our-team__view-all our-team__view-all--desktop">View all team</a>
+			}
 		</div>
 
 		<div class="our-team__spotlight">
@@ -46,6 +48,8 @@
 			}
 		</div>
 
-		<a href="#" class="our-team__view-all our-team__view-all--mobile">View all team</a>
+		@if (showViewAll) {
+			<a href="#" class="our-team__view-all our-team__view-all--mobile">View all team</a>
+		}
 	</div>
 </section>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 interface TeamCard {
   image: string;
@@ -15,6 +15,8 @@ interface TeamCard {
   styleUrl: './our-team.scss',
 })
 export class OurTeam {
+  @Input() showViewAll = true;
+
   readonly teamCards: TeamCard[] = [
     {
       image: 'assets/images/figma2/our-team-hover-1.jpg',
