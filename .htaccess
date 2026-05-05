@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteBase /
+
+# Serve from dist/my-app/browser/
+RewriteCond %{REQUEST_URI} !^/dist/my-app/browser/
+RewriteRule ^(.*)$ /dist/my-app/browser/$1 [L]
+
+# Angular routing - redirect all non-file requests to index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /dist/my-app/browser/index.html [L]
